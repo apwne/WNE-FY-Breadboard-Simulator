@@ -1,0 +1,2215 @@
+{
+ "commit": "19e53c4",
+ "tag": "v3",
+ "errs": [],
+ "live": true,
+ "res": [
+  {
+   "id": "N1",
+   "base": "servo",
+   "code": "import WNE103\nimport time\n\nAP = WNE103.Servo(15)\n\n# should wiggle 3 times\ncount = 0\nwhile count < 3:\nAP.STServo(45)\n    time.sleep(0.5)\n    AP.STServo(0)\n    time.sleep(0.5)\n    count = count + 1\n",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [
+      {
+       "lv": "tip",
+       "grp": "Circuit",
+       "title": "Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM.",
+       "hint": "",
+       "why": ""
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "warn",
+       "GP15 is floating"
+      ],
+      [
+       "warn",
+       "servo (SV1): Orange wire is on GP15, but that pin is not set to PWM"
+      ],
+      [
+       "ok",
+       "Code pins match the wiring"
+      ]
+     ],
+     "status": "4 parts · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "batt2": [
+       "Voltage: 6.0 V nominal",
+       "Current: 59.8 mA"
+      ],
+      "servo3": [
+       "Supply (red–brown): 5.98 V",
+       "State: Orange wire is on GP15, but that pin is not set to PWM"
+      ]
+     }
+    },
+    {
+     "label": "running",
+     "items": [
+      {
+       "lv": "tip",
+       "grp": "Circuit",
+       "title": "Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM.",
+       "hint": "",
+       "why": ""
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "warn",
+       "GP15 is floating"
+      ],
+      [
+       "warn",
+       "servo (SV1): Orange wire is on GP15, but that pin is not set to PWM"
+      ],
+      [
+       "ok",
+       "Code pins match the wiring"
+      ]
+     ],
+     "status": "4 parts · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "batt2": [
+       "Voltage: 6.0 V nominal",
+       "Current: 59.8 mA"
+      ],
+      "servo3": [
+       "Supply (red–brown): 5.98 V",
+       "State: Orange wire is on GP15, but that pin is not set to PWM"
+      ]
+     }
+    }
+   ],
+   "runStarted": false,
+   "console": [
+    "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+    ">>> Running main.py on the Pico 2 WH on the breadboard…",
+    "[CARD] Python can't read this line.main.py · line 9Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 9\nSyntaxError: invalid syntax",
+    "The program stopped with an error, so the pins were reset."
+   ],
+   "editorMark": "line 9: Python can't read this line.",
+   "statusLog": [
+    "4 parts · no problems found"
+   ],
+   "i": 56
+  },
+  {
+   "id": "N2",
+   "base": "bump",
+   "code": "from machine import Pin\nimport time\n\nbump = Pin(18, Pin.IN, Pin.PULL_UP)   # input, built-in pull-up\nled = Pin(17, Pin.OUT)                # output\n\nwhile True:\n    if bump.value() == 0:      # pressed\n        led.value(1)\n        print(\"Pressed: LED on\")\n    else:                      # released\n    led.value(0)\n        print(\"Released: LED off\")\n    time.sleep(0.1)\n",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [
+      {
+       "lv": "tip",
+       "grp": "Circuit",
+       "title": "Micro switch (SW1): the NC (blue) lead isn't plugged in (fine if you do not need it).",
+       "hint": "",
+       "why": "A lead that isn't in a hole isn't connected to anything, so no current can flow through it."
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "off",
+       "red LED (D1) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "warn",
+       "GP18 is floating"
+      ],
+      [
+       "ok",
+       "Code pins match the wiring"
+      ]
+     ],
+     "status": "6 parts · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "micro2": [
+       "Lever: released: COM ↔ NC"
+      ],
+      "resistor4": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ],
+      "led5": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ]
+     }
+    },
+    {
+     "label": "running",
+     "items": [
+      {
+       "lv": "tip",
+       "grp": "Circuit",
+       "title": "Micro switch (SW1): the NC (blue) lead isn't plugged in (fine if you do not need it).",
+       "hint": "",
+       "why": "A lead that isn't in a hole isn't connected to anything, so no current can flow through it."
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "off",
+       "red LED (D1) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "warn",
+       "GP18 is floating"
+      ],
+      [
+       "ok",
+       "Code pins match the wiring"
+      ]
+     ],
+     "status": "6 parts · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "micro2": [
+       "Lever: released: COM ↔ NC"
+      ],
+      "resistor4": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ],
+      "led5": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ]
+     }
+    }
+   ],
+   "runStarted": false,
+   "console": [
+    "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+    ">>> Running main.py on the Pico 2 WH on the breadboard…",
+    "[CARD] Python can't read this line.main.py · line 12Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 12\nSyntaxError: invalid syntax",
+    "The program stopped with an error, so the pins were reset."
+   ],
+   "editorMark": "line 12: Python can't read this line.",
+   "statusLog": [
+    "6 parts · no problems found"
+   ],
+   "i": 57
+  },
+  {
+   "id": "N3",
+   "base": "blink",
+   "code": "from machine import Pin\nimport time\n\nled = Pin(15, Pin.OUT)\n\nwhile True:\n    # turn it on\n\nled.value(1)\n    time.sleep(0.5)\n    led.value(0)\n    time.sleep(0.5)\n",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "off",
+       "red LED (D1) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "ok",
+       "Code pins match the wiring"
+      ]
+     ],
+     "status": "5 parts · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "resistor2": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ],
+      "led3": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ]
+     }
+    },
+    {
+     "label": "running",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "off",
+       "red LED (D1) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "ok",
+       "Code pins match the wiring"
+      ]
+     ],
+     "status": "5 parts · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "resistor2": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ],
+      "led3": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ]
+     }
+    }
+   ],
+   "runStarted": false,
+   "console": [
+    "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+    ">>> Running main.py on the Pico 2 WH on the breadboard…",
+    "[CARD] Python can't read this line.main.py · line 9Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 9\nSyntaxError: invalid syntax",
+    "The program stopped with an error, so the pins were reset."
+   ],
+   "editorMark": "line 9: Python can't read this line.",
+   "statusLog": [
+    "5 parts · no problems found"
+   ],
+   "i": 58
+  },
+  {
+   "id": "N4",
+   "base": "led",
+   "code": "",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "off",
+       "red LED (D1) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ]
+     ],
+     "status": "4 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 0 mA"
+      ],
+      "led3": [
+       "Voltage across: 1.80 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ],
+      "resistor4": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ]
+     }
+    }
+   ],
+   "statusLog": [
+    "4 parts · no problems found"
+   ],
+   "i": 59
+  },
+  {
+   "id": "N5",
+   "base": "robot",
+   "code": "",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [
+      {
+       "lv": "bad",
+       "grp": "Circuit",
+       "title": "The Pico has no power.",
+       "hint": "Select it and tick \"USB cable plugged in\", or feed 1.8–5.5 V into VSYS.",
+       "why": "VSYS feeds the Pico's own power circuit, which accepts 1.8–5.5 V. Higher voltages can damage it. With USB plugged in, VSYS doesn't need a wire at all."
+      }
+     ],
+     "health": [
+      [
+       "bad",
+       "Pico has no power"
+      ],
+      [
+       "ok",
+       "Kitronik board and Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D2) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D2's current"
+      ]
+     ],
+     "status": "16 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 17.9 mA"
+      ],
+      "pico2": [
+       "Pico: off",
+       "Why off: Plug in USB, or feed 1.8–5.5 V into VSYS",
+       "VSYS: 0.00 V"
+      ],
+      "driver3": [
+       "Board power: 5.99 V",
+       "Motor 1: COAST",
+       "Motor 2: COAST",
+       "Pico: running · 3.3 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "slide4": [
+       "Position: Left: common ↔ pin 1"
+      ],
+      "reg5": [
+       "State: Regulating",
+       "VIN: 5.99 V",
+       "VOUT: 3.30 V",
+       "Output current: 3 µA",
+       "Heat in regulator: 0.01 mW"
+      ],
+      "diode6": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "State: blocking"
+      ],
+      "led7": [
+       "Voltage across: 2.07 V",
+       "Current: 17.8 mA",
+       "Brightness: 100%"
+      ],
+      "resistor8": [
+       "Voltage across: 3.92 V",
+       "Current: 17.8 mA",
+       "Power: 70 mW"
+      ]
+     }
+    },
+    {
+     "label": "switch operated",
+     "items": [
+      {
+       "lv": "bad",
+       "grp": "Circuit",
+       "title": "The Pico has no power.",
+       "hint": "Select it and tick \"USB cable plugged in\", or feed 1.8–5.5 V into VSYS.",
+       "why": "VSYS feeds the Pico's own power circuit, which accepts 1.8–5.5 V. Higher voltages can damage it. With USB plugged in, VSYS doesn't need a wire at all."
+      }
+     ],
+     "health": [
+      [
+       "bad",
+       "Pico has no power"
+      ],
+      [
+       "ok",
+       "Kitronik board and Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "off",
+       "red LED (D2) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D2's current"
+      ]
+     ],
+     "status": "16 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 10 µA"
+      ],
+      "pico2": [
+       "Pico: off",
+       "Why off: Plug in USB, or feed 1.8–5.5 V into VSYS",
+       "VSYS: 0.00 V"
+      ],
+      "driver3": [
+       "Board power: 6.00 V",
+       "Motor 1: COAST",
+       "Motor 2: COAST",
+       "Pico: running · 3.3 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "slide4": [
+       "Position: Right: common ↔ pin 3"
+      ],
+      "reg5": [
+       "State: No input",
+       "VIN: 0.00 V",
+       "VOUT: 0.00 V",
+       "Output current: 0 mA",
+       "Heat in regulator: 0.00 mW"
+      ],
+      "diode6": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "State: blocking"
+      ],
+      "led7": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ],
+      "resistor8": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ]
+     }
+    },
+    {
+     "label": "switch back",
+     "items": [
+      {
+       "lv": "bad",
+       "grp": "Circuit",
+       "title": "The Pico has no power.",
+       "hint": "Select it and tick \"USB cable plugged in\", or feed 1.8–5.5 V into VSYS.",
+       "why": "VSYS feeds the Pico's own power circuit, which accepts 1.8–5.5 V. Higher voltages can damage it. With USB plugged in, VSYS doesn't need a wire at all."
+      }
+     ],
+     "health": [
+      [
+       "bad",
+       "Pico has no power"
+      ],
+      [
+       "ok",
+       "Kitronik board and Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D2) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D2's current"
+      ]
+     ],
+     "status": "16 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 17.9 mA"
+      ],
+      "pico2": [
+       "Pico: off",
+       "Why off: Plug in USB, or feed 1.8–5.5 V into VSYS",
+       "VSYS: 0.00 V"
+      ],
+      "driver3": [
+       "Board power: 5.99 V",
+       "Motor 1: COAST",
+       "Motor 2: COAST",
+       "Pico: running · 3.3 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "slide4": [
+       "Position: Left: common ↔ pin 1"
+      ],
+      "reg5": [
+       "State: Regulating",
+       "VIN: 5.99 V",
+       "VOUT: 3.30 V",
+       "Output current: 3 µA",
+       "Heat in regulator: 0.01 mW"
+      ],
+      "diode6": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "State: blocking"
+      ],
+      "led7": [
+       "Voltage across: 2.07 V",
+       "Current: 17.8 mA",
+       "Brightness: 100%"
+      ],
+      "resistor8": [
+       "Voltage across: 3.92 V",
+       "Current: 17.8 mA",
+       "Power: 70 mW"
+      ]
+     }
+    }
+   ],
+   "statusLog": [
+    "16 parts · no problems found"
+   ],
+   "i": 60
+  },
+  {
+   "id": "N6",
+   "base": "robot",
+   "code": "",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [
+      {
+       "lv": "warn",
+       "grp": "Circuit",
+       "title": "Input is 1.90 V. The LD1117-3.3 needs at least 4.4 V to hold 3.3 V.",
+       "hint": "",
+       "why": ""
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Kitronik board and Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D2) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D2's current"
+      ]
+     ],
+     "status": "Input is 1.90 V. The LD1117-3.3 needs at least 4.4 V to hold 3.3 V.",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 17.9 mA"
+      ],
+      "pico2": [
+       "Pico: running · 3.3 V",
+       "VSYS: 1.89 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "driver3": [
+       "Board power: 5.99 V",
+       "Motor 1: COAST",
+       "Motor 2: COAST",
+       "Pico: running · 3.3 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "slide4": [
+       "Position: Left: common ↔ pin 1"
+      ],
+      "reg5": [
+       "State: Dropout [warn]",
+       "VIN: 1.90 V",
+       "VOUT: -1.90 V",
+       "Output current: 0 mA",
+       "Heat in regulator: 0.00 mW"
+      ],
+      "diode6": [
+       "Voltage across: 0.30 V",
+       "Current: 2 µA",
+       "State: conducting"
+      ],
+      "led7": [
+       "Voltage across: 2.07 V",
+       "Current: 17.8 mA",
+       "Brightness: 100%"
+      ],
+      "resistor8": [
+       "Voltage across: 3.92 V",
+       "Current: 17.8 mA",
+       "Power: 70 mW"
+      ]
+     }
+    },
+    {
+     "label": "switch operated",
+     "items": [
+      {
+       "lv": "bad",
+       "grp": "Circuit",
+       "title": "The Pico has no power.",
+       "hint": "Select it and tick \"USB cable plugged in\", or feed 1.8–5.5 V into VSYS.",
+       "why": "VSYS feeds the Pico's own power circuit, which accepts 1.8–5.5 V. Higher voltages can damage it. With USB plugged in, VSYS doesn't need a wire at all."
+      }
+     ],
+     "health": [
+      [
+       "bad",
+       "Pico has no power"
+      ],
+      [
+       "ok",
+       "Kitronik board and Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "off",
+       "red LED (D2) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D2's current"
+      ]
+     ],
+     "status": "15 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 10 µA"
+      ],
+      "pico2": [
+       "Pico: off",
+       "Why off: Plug in USB, or feed 1.8–5.5 V into VSYS",
+       "VSYS: 0.00 V"
+      ],
+      "driver3": [
+       "Board power: 6.00 V",
+       "Motor 1: COAST",
+       "Motor 2: COAST",
+       "Pico: running · 3.3 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "slide4": [
+       "Position: Right: common ↔ pin 3"
+      ],
+      "reg5": [
+       "State: No input",
+       "VIN: 0.00 V",
+       "VOUT: 0.00 V",
+       "Output current: 0 mA",
+       "Heat in regulator: 0.00 mW"
+      ],
+      "diode6": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "State: blocking"
+      ],
+      "led7": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ],
+      "resistor8": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ]
+     }
+    },
+    {
+     "label": "switch back",
+     "items": [
+      {
+       "lv": "warn",
+       "grp": "Circuit",
+       "title": "Input is 1.90 V. The LD1117-3.3 needs at least 4.4 V to hold 3.3 V.",
+       "hint": "",
+       "why": ""
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Kitronik board and Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D2) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D2's current"
+      ]
+     ],
+     "status": "Input is 1.90 V. The LD1117-3.3 needs at least 4.4 V to hold 3.3 V.",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 17.9 mA"
+      ],
+      "pico2": [
+       "Pico: running · 3.3 V",
+       "VSYS: 1.89 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "driver3": [
+       "Board power: 5.99 V",
+       "Motor 1: COAST",
+       "Motor 2: COAST",
+       "Pico: running · 3.3 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "slide4": [
+       "Position: Left: common ↔ pin 1"
+      ],
+      "reg5": [
+       "State: Dropout [warn]",
+       "VIN: 1.90 V",
+       "VOUT: -1.90 V",
+       "Output current: 0 mA",
+       "Heat in regulator: 0.00 mW"
+      ],
+      "diode6": [
+       "Voltage across: 0.30 V",
+       "Current: 2 µA",
+       "State: conducting"
+      ],
+      "led7": [
+       "Voltage across: 2.07 V",
+       "Current: 17.8 mA",
+       "Brightness: 100%"
+      ],
+      "resistor8": [
+       "Voltage across: 3.92 V",
+       "Current: 17.8 mA",
+       "Power: 70 mW"
+      ]
+     }
+    }
+   ],
+   "statusLog": [
+    "Input is 1.90 V. The LD1117-3.3 needs at least 4.4 V to hold 3.3 V.",
+    "15 parts · no problems found",
+    "Input is 1.90 V. The LD1117-3.3 needs at least 4.4 V to hold 3.3 V."
+   ],
+   "i": 61
+  },
+  {
+   "id": "N7",
+   "base": "ir",
+   "code": "from machine import ADC, Pin\nimport time\n\n# Configure GP26 (ADC0) as an analog input\ndistance_sensor = ADC(26)\nled_pin = Pin(17, Pin.OUT)\n\nwhile True:\n    # gets the value from the sensor\n    raw_value = distance_sensor.read_u16()  # 16 bits: 0 - 65535 (65536 bits)\n    print('Raw Value = {}'.format(raw_value))\n    # compares the value and decides if it should turn on the LED or not\n    if raw_value >= 40000:\n        led_pin.value(1)\n    else:\n        led_pin.value(0)\n    # Delay for readability\n    time.sleep(0.1)\n",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [
+      {
+       "lv": "bad",
+       "grp": "Code and wiring",
+       "title": "Your code reads GP26 (line 5), but nothing is wired to GP26.",
+       "hint": "Wire something to GP26 (Pico pin 31), or check the pin number.",
+       "why": "The pin number in your code must match the pin the part is wired to. Pin(16) only talks to GP16, even if the LED sits right next to it on GP15."
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "off",
+       "red LED (D1) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "bad",
+       "Code pins don't match the wiring"
+      ]
+     ],
+     "status": "Your code reads GP26 (line 5), but nothing is wired to GP26.",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.69 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "ir2": [
+       "Supply (red–black): 4.99 V",
+       "Output Vo: 2.30 V",
+       "Datasheet Vo at 10 cm: 2.30 V"
+      ],
+      "resistor5": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ],
+      "led6": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ]
+     }
+    },
+    {
+     "label": "running",
+     "items": [
+      {
+       "lv": "bad",
+       "grp": "Code and wiring",
+       "title": "Your code reads GP26 (line 5), but nothing is wired to GP26.",
+       "hint": "Wire something to GP26 (Pico pin 31), or check the pin number.",
+       "why": "The pin number in your code must match the pin the part is wired to. Pin(16) only talks to GP16, even if the LED sits right next to it on GP15."
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D1) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "bad",
+       "Code pins don't match the wiring"
+      ]
+     ],
+     "status": "Your code reads GP26 (line 5), but nothing is wired to GP26.",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.69 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "ir2": [
+       "Supply (red–black): 4.99 V",
+       "Output Vo: 2.30 V",
+       "Datasheet Vo at 10 cm: 2.30 V"
+      ],
+      "resistor5": [
+       "Voltage across: 1.20 V",
+       "Current: 5.45 mA",
+       "Power: 6.54 mW"
+      ],
+      "led6": [
+       "Voltage across: 1.88 V",
+       "Current: 5.45 mA",
+       "Brightness: 62%"
+      ]
+     }
+    }
+   ],
+   "runStarted": true,
+   "console": [
+    "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+    "[CARD] Your code reads GP26 (line 5), but nothing is wired to GP26.main.py · line 5Wire something to GP26 (Pico pin 31), or check the pin number.Why?The pin number in your code must match the pin the part is wired to. Pin(16) only talks to GP16, even if the LED sits right next to it on GP15.",
+    ">>> Running main.py on the Pico 2 WH on the breadboard…",
+    "Raw Value = 47148",
+    "Raw Value = 35918",
+    "Raw Value = 47029",
+    "Raw Value = 29321",
+    "Raw Value = 51648",
+    "Raw Value = 23089",
+    "Raw Value = 20670",
+    "Raw Value = 51210",
+    "Raw Value = 45730",
+    "Raw Value = 51577",
+    "Raw Value = 38282",
+    "Raw Value = 11434",
+    "Raw Value = 16336",
+    "Raw Value = 22196",
+    "Raw Value = 6231",
+    "Raw Value = 13493",
+    "Raw Value = 27099",
+    "…",
+    "Raw Value = 57181",
+    "Raw Value = 3660",
+    "Time limit reached (10 s). The program stopped and the pins were reset."
+   ],
+   "editorMark": "",
+   "statusLog": [
+    "Your code reads GP26 (line 5), but nothing is wired to GP26."
+   ],
+   "i": 62
+  },
+  {
+   "id": "N8",
+   "base": "servo",
+   "code": "from machine import Pin, PWM\nimport WNE103\nimport time\n\nAP = WNE103.Servo(15)\n\n# Test the servo by moving it to different angles\nwhile True:\n    AP.STServo(0)   # Angle 0\n    time.sleep(1)   # Delay for 1 second\n    AP.STServo(90)  # Angle 90\n    time.sleep(1)   # Delay for 1 second\n    AP.STServo(180) # Angle 180\n    time.sleep(1)   # Delay for 1 second\n",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [
+      {
+       "lv": "warn",
+       "grp": "Circuit",
+       "title": "Servo (SV1): No power on the red and brown wires.",
+       "hint": "",
+       "why": ""
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "warn",
+       "GP15 is floating"
+      ],
+      [
+       "warn",
+       "servo (SV1): No power on the red and brown wires"
+      ],
+      [
+       "ok",
+       "Code pins match the wiring"
+      ]
+     ],
+     "status": "4 parts · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "batt2": [
+       "Voltage: 6.0 V nominal",
+       "Current: 0 mA"
+      ],
+      "servo3": [
+       "Supply (red–brown): 0.00 V",
+       "State: No power on the red and brown wires"
+      ]
+     }
+    },
+    {
+     "label": "running",
+     "items": [
+      {
+       "lv": "warn",
+       "grp": "Circuit",
+       "title": "Servo (SV1): No power on the red and brown wires.",
+       "hint": "",
+       "why": ""
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "warn",
+       "servo (SV1): No power on the red and brown wires"
+      ],
+      [
+       "ok",
+       "Code pins match the wiring"
+      ]
+     ],
+     "status": "4 parts · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "batt2": [
+       "Voltage: 6.0 V nominal",
+       "Current: 0 mA"
+      ],
+      "servo3": [
+       "Supply (red–brown): 0.00 V",
+       "State: No power on the red and brown wires"
+      ]
+     }
+    }
+   ],
+   "runStarted": true,
+   "console": [
+    "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+    ">>> Running main.py on the Pico 2 WH on the breadboard…",
+    "Time limit reached (10 s). The program stopped and the pins were reset."
+   ],
+   "editorMark": "",
+   "statusLog": [
+    "4 parts · no problems found"
+   ],
+   "i": 63
+  },
+  {
+   "id": "N9",
+   "base": "parallel",
+   "code": "",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [
+      {
+       "lv": "bad",
+       "grp": "Circuit",
+       "title": "The red LED (D2) is in backwards.",
+       "hint": "Swap its legs: the long leg (anode, end 1) goes toward the GPIO pin or +, the flat side toward GND.",
+       "why": "An LED is a diode: current flows only one way, from the long leg (anode) to the flat side (cathode). Turned around, it blocks the current and stays dark."
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D1) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "warn",
+       "red LED (D2): red LED (D2) is in backwards."
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R2) limits D2's current"
+      ]
+     ],
+     "status": "7 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 17.8 mA"
+      ],
+      "led2": [
+       "Voltage across: 2.07 V",
+       "Current: 17.8 mA",
+       "Brightness: 100%"
+      ],
+      "resistor4": [
+       "Voltage across: 3.92 V",
+       "Current: 17.8 mA",
+       "Power: 70 mW"
+      ],
+      "led5": [
+       "Voltage across: -5.99 V",
+       "Current: 0 mA",
+       "Brightness: 0%",
+       "Hint: Reverse biased: flip it so the long leg goes to + [warn]"
+      ],
+      "resistor7": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ]
+     }
+    }
+   ],
+   "statusLog": [
+    "7 parts · no problems found"
+   ],
+   "i": 64
+  },
+  {
+   "id": "N10",
+   "base": "reg",
+   "code": "",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D1) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ]
+     ],
+     "status": "7 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 17.8 mA"
+      ],
+      "reg2": [
+       "State: No input",
+       "VIN: 0.00 V",
+       "VOUT: 5.99 V",
+       "Output current: 0 mA",
+       "Heat in regulator: 0.00 mW"
+      ],
+      "resistor5": [
+       "Voltage across: 3.92 V",
+       "Current: 17.8 mA",
+       "Power: 70 mW"
+      ],
+      "led6": [
+       "Voltage across: 2.07 V",
+       "Current: 17.8 mA",
+       "Brightness: 100%"
+      ]
+     }
+    }
+   ],
+   "statusLog": [
+    "7 parts · no problems found"
+   ],
+   "i": 65
+  },
+  {
+   "id": "N11",
+   "base": "series",
+   "code": "",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D1) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "ok",
+       "red LED (D2) is lit"
+      ],
+      [
+       "warn",
+       "D2 has no current-limiting resistor"
+      ]
+     ],
+     "status": "8 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 9.58 mA"
+      ],
+      "slide2": [
+       "Position: Left: common ↔ pin 1"
+      ],
+      "resistor5": [
+       "Voltage across: 2.11 V",
+       "Current: 9.58 mA",
+       "Power: 20 mW"
+      ],
+      "led6": [
+       "Voltage across: 1.94 V",
+       "Current: 9.58 mA",
+       "Brightness: 87%"
+      ],
+      "led7": [
+       "Voltage across: 1.94 V",
+       "Current: 9.58 mA",
+       "Brightness: 87%"
+      ]
+     }
+    },
+    {
+     "label": "switch operated",
+     "items": [
+      {
+       "lv": "bad",
+       "grp": "Circuit",
+       "title": "The battery pack is shorted: a wire or part joins + straight to −.",
+       "hint": "",
+       "why": "A short circuit is a path from + to − with almost no resistance. A huge current flows, batteries heat up and supplies cut out. Every path from + to − should go through a part."
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "bad",
+       "Too much current somewhere"
+      ],
+      [
+       "off",
+       "red LED (D1) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "off",
+       "red LED (D2) is off right now"
+      ],
+      [
+       "warn",
+       "D2 has no current-limiting resistor"
+      ]
+     ],
+     "status": "The battery pack is shorted: a wire or part joins + straight to −.",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 13.04 A"
+      ],
+      "slide2": [
+       "Position: Right: common ↔ pin 3"
+      ],
+      "resistor5": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ],
+      "led6": [
+       "Voltage across: 0.35 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ],
+      "led7": [
+       "Voltage across: 0.17 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ]
+     }
+    },
+    {
+     "label": "switch back",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D1) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "ok",
+       "red LED (D2) is lit"
+      ],
+      [
+       "warn",
+       "D2 has no current-limiting resistor"
+      ]
+     ],
+     "status": "8 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 9.58 mA"
+      ],
+      "slide2": [
+       "Position: Left: common ↔ pin 1"
+      ],
+      "resistor5": [
+       "Voltage across: 2.11 V",
+       "Current: 9.58 mA",
+       "Power: 20 mW"
+      ],
+      "led6": [
+       "Voltage across: 1.94 V",
+       "Current: 9.58 mA",
+       "Brightness: 87%"
+      ],
+      "led7": [
+       "Voltage across: 1.94 V",
+       "Current: 9.58 mA",
+       "Brightness: 87%"
+      ]
+     }
+    }
+   ],
+   "statusLog": [
+    "8 parts · no problems found",
+    "The battery pack is shorted: a wire or part joins + straight to −.",
+    "8 parts · no problems found"
+   ],
+   "i": 66
+  },
+  {
+   "id": "N12",
+   "base": "servo",
+   "code": "import WNE103\nimport time\n\nAP = WNE103.Servo(15)\n\n# should end at 180 degrees\nfor angle in range(0, 181, 10):\nAP.STServo(angle)\n    time.sleep(0.05)\n",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [
+      {
+       "lv": "tip",
+       "grp": "Circuit",
+       "title": "Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM.",
+       "hint": "",
+       "why": ""
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "warn",
+       "GP15 is floating"
+      ],
+      [
+       "warn",
+       "servo (SV1): Orange wire is on GP15, but that pin is not set to PWM"
+      ],
+      [
+       "ok",
+       "Code pins match the wiring"
+      ]
+     ],
+     "status": "4 parts · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "batt2": [
+       "Voltage: 6.0 V nominal",
+       "Current: 59.8 mA"
+      ],
+      "servo3": [
+       "Supply (red–brown): 5.98 V",
+       "State: Orange wire is on GP15, but that pin is not set to PWM"
+      ]
+     }
+    },
+    {
+     "label": "running",
+     "items": [
+      {
+       "lv": "tip",
+       "grp": "Circuit",
+       "title": "Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM.",
+       "hint": "",
+       "why": ""
+      }
+     ],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "warn",
+       "GP15 is floating"
+      ],
+      [
+       "warn",
+       "servo (SV1): Orange wire is on GP15, but that pin is not set to PWM"
+      ],
+      [
+       "ok",
+       "Code pins match the wiring"
+      ]
+     ],
+     "status": "4 parts · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "batt2": [
+       "Voltage: 6.0 V nominal",
+       "Current: 59.8 mA"
+      ],
+      "servo3": [
+       "Supply (red–brown): 5.98 V",
+       "State: Orange wire is on GP15, but that pin is not set to PWM"
+      ]
+     }
+    }
+   ],
+   "runStarted": false,
+   "console": [
+    "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+    ">>> Running main.py on the Pico 2 WH on the breadboard…",
+    "[CARD] Python can't read this line.main.py · line 8Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 8\nSyntaxError: invalid syntax",
+    "The program stopped with an error, so the pins were reset."
+   ],
+   "editorMark": "line 8: Python can't read this line.",
+   "statusLog": [
+    "4 parts · no problems found"
+   ],
+   "i": 67
+  },
+  {
+   "id": "K1",
+   "base": "act1",
+   "code": "",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D1) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ]
+     ],
+     "status": "6 parts · no problems found",
+     "readings": {
+      "batt2": [
+       "Voltage: 6.0 V nominal",
+       "Current: 17.8 mA"
+      ],
+      "resistor3": [
+       "Voltage across: 3.92 V",
+       "Current: 17.8 mA",
+       "Power: 70 mW"
+      ],
+      "led4": [
+       "Voltage across: 2.07 V",
+       "Current: 17.8 mA",
+       "Brightness: 100%"
+      ],
+      "slide6": [
+       "Position: Left: common ↔ pin 1"
+      ]
+     }
+    },
+    {
+     "label": "switch operated",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "off",
+       "red LED (D1) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ]
+     ],
+     "status": "6 parts · no problems found",
+     "readings": {
+      "batt2": [
+       "Voltage: 6.0 V nominal",
+       "Current: 0 mA"
+      ],
+      "resistor3": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ],
+      "led4": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ],
+      "slide6": [
+       "Position: Right: common ↔ pin 3"
+      ]
+     }
+    },
+    {
+     "label": "switch back",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D1) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ]
+     ],
+     "status": "6 parts · no problems found",
+     "readings": {
+      "batt2": [
+       "Voltage: 6.0 V nominal",
+       "Current: 17.8 mA"
+      ],
+      "resistor3": [
+       "Voltage across: 3.92 V",
+       "Current: 17.8 mA",
+       "Power: 70 mW"
+      ],
+      "led4": [
+       "Voltage across: 2.07 V",
+       "Current: 17.8 mA",
+       "Brightness: 100%"
+      ],
+      "slide6": [
+       "Position: Left: common ↔ pin 1"
+      ]
+     }
+    }
+   ],
+   "statusLog": [
+    "6 parts · no problems found"
+   ],
+   "i": 68
+  },
+  {
+   "id": "K2",
+   "base": "robot",
+   "code": "",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Kitronik board and Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D2) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D2's current"
+      ]
+     ],
+     "status": "16 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 17.9 mA"
+      ],
+      "pico2": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "driver3": [
+       "Board power: 5.99 V",
+       "Motor 1: COAST",
+       "Motor 2: COAST",
+       "Pico: running · 3.3 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "slide4": [
+       "Position: Left: common ↔ pin 1"
+      ],
+      "reg5": [
+       "State: Regulating",
+       "VIN: 5.99 V",
+       "VOUT: 3.30 V",
+       "Output current: 3 µA",
+       "Heat in regulator: 0.01 mW"
+      ],
+      "diode6": [
+       "Voltage across: -1.40 V",
+       "Current: 0 mA",
+       "State: blocking",
+       "Hint: Reverse biased: the band (cathode) faces the higher voltage, so no current flows [warn]"
+      ],
+      "led7": [
+       "Voltage across: 2.07 V",
+       "Current: 17.8 mA",
+       "Brightness: 100%"
+      ],
+      "resistor8": [
+       "Voltage across: 3.92 V",
+       "Current: 17.8 mA",
+       "Power: 70 mW"
+      ]
+     }
+    },
+    {
+     "label": "switch operated",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Kitronik board and Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "off",
+       "red LED (D2) is off right now"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D2's current"
+      ]
+     ],
+     "status": "16 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 10 µA"
+      ],
+      "pico2": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "driver3": [
+       "Board power: 6.00 V",
+       "Motor 1: COAST",
+       "Motor 2: COAST",
+       "Pico: running · 3.3 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "slide4": [
+       "Position: Right: common ↔ pin 3"
+      ],
+      "reg5": [
+       "State: No input",
+       "VIN: 0.00 V",
+       "VOUT: 0.00 V",
+       "Output current: 0 mA",
+       "Heat in regulator: 0.00 mW"
+      ],
+      "diode6": [
+       "Voltage across: -4.70 V",
+       "Current: 0 mA",
+       "State: blocking",
+       "Hint: Reverse biased: the band (cathode) faces the higher voltage, so no current flows [warn]"
+      ],
+      "led7": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Brightness: 0%"
+      ],
+      "resistor8": [
+       "Voltage across: 0.00 V",
+       "Current: 0 mA",
+       "Power: 0.00 mW"
+      ]
+     }
+    },
+    {
+     "label": "switch back",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Kitronik board and Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D2) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D2's current"
+      ]
+     ],
+     "status": "16 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 17.9 mA"
+      ],
+      "pico2": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "driver3": [
+       "Board power: 5.99 V",
+       "Motor 1: COAST",
+       "Motor 2: COAST",
+       "Pico: running · 3.3 V",
+       "3V3 pin load: 0 mA"
+      ],
+      "slide4": [
+       "Position: Left: common ↔ pin 1"
+      ],
+      "reg5": [
+       "State: Regulating",
+       "VIN: 5.99 V",
+       "VOUT: 3.30 V",
+       "Output current: 3 µA",
+       "Heat in regulator: 0.01 mW"
+      ],
+      "diode6": [
+       "Voltage across: -1.40 V",
+       "Current: 0 mA",
+       "State: blocking",
+       "Hint: Reverse biased: the band (cathode) faces the higher voltage, so no current flows [warn]"
+      ],
+      "led7": [
+       "Voltage across: 2.07 V",
+       "Current: 17.8 mA",
+       "Brightness: 100%"
+      ],
+      "resistor8": [
+       "Voltage across: 3.92 V",
+       "Current: 17.8 mA",
+       "Power: 70 mW"
+      ]
+     }
+    }
+   ],
+   "statusLog": [
+    "16 parts · no problems found"
+   ],
+   "i": 69
+  },
+  {
+   "id": "K3",
+   "base": "none",
+   "code": "def total(a,\nb):\n    \"\"\"Adds two numbers.\nThis text starts at the edge.\"\"\"\n    if a > 100: return 100\n    values = [a,\nb]\n    # a comment\n# another comment at the edge\n    return sum(values)\n\nclass Empty: pass\n\nfor i in range(2):\n\n    print(total(i,\n1))\n",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ]
+     ],
+     "status": "1 part · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ]
+     }
+    },
+    {
+     "label": "running",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Pico powered"
+      ],
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ]
+     ],
+     "status": "1 part · no problems found",
+     "readings": {
+      "pico1": [
+       "Pico: running · 3.3 V",
+       "VSYS: 4.70 V",
+       "3V3 pin load: 0 mA"
+      ]
+     }
+    }
+   ],
+   "runStarted": false,
+   "console": [
+    "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+    ">>> Running main.py on the Pico 2 WH on the breadboard…",
+    "1",
+    "2",
+    "Program finished after 0.0 s."
+   ],
+   "editorMark": "",
+   "statusLog": [
+    "1 part · no problems found"
+   ],
+   "i": 70
+  },
+  {
+   "id": "K4",
+   "base": "series",
+   "code": "",
+   "clash": [],
+   "snaps": [
+    {
+     "label": "before run",
+     "items": [],
+     "health": [
+      [
+       "ok",
+       "Ground connected"
+      ],
+      [
+       "ok",
+       "No short circuit or overload"
+      ],
+      [
+       "ok",
+       "red LED (D1) is lit"
+      ],
+      [
+       "ok",
+       "220 Ω resistor (R1) limits D1's current"
+      ],
+      [
+       "ok",
+       "red LED (D2) is lit"
+      ],
+      [
+       "warn",
+       "D2 has no current-limiting resistor"
+      ]
+     ],
+     "status": "6 parts · no problems found",
+     "readings": {
+      "batt1": [
+       "Voltage: 6.0 V nominal",
+       "Current: 9.58 mA"
+      ],
+      "resistor5": [
+       "Voltage across: 2.11 V",
+       "Current: 9.58 mA",
+       "Power: 20 mW"
+      ],
+      "led6": [
+       "Voltage across: 1.94 V",
+       "Current: 9.58 mA",
+       "Brightness: 87%"
+      ],
+      "led7": [
+       "Voltage across: 1.94 V",
+       "Current: 9.58 mA",
+       "Brightness: 87%"
+      ]
+     }
+    }
+   ],
+   "statusLog": [
+    "6 parts · no problems found"
+   ],
+   "i": 71
+  }
+ ]
+}

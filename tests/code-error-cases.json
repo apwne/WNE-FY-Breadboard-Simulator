@@ -1,0 +1,121 @@
+[
+ {
+  "id": "E0",
+  "name": "Correct program",
+  "line": null,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E1",
+  "name": "Missing comma between two values",
+  "line": 9,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\" count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\" count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E2",
+  "name": "Missing closing quote",
+  "line": 13,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done)\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done)\n"
+ },
+ {
+  "id": "E3",
+  "name": "= instead of == in an if",
+  "line": 8,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count = 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count = 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E4",
+  "name": "Missing closing bracket",
+  "line": 9,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E5",
+  "name": "Extra closing bracket",
+  "line": 9,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count))\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count))\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E6",
+  "name": "Misspelled variable",
+  "line": 12,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = cuont + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = cuont + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E7",
+  "name": "Capital letter in a command",
+  "line": 13,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nPrint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nBasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E8",
+  "name": "Line indented by the wrong amount",
+  "line": 12,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n   count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n   count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E9",
+  "name": "Line indented for no reason",
+  "line": 2,
+  "code": "names = [\"left\", \"right\", \"back\"]\n    count = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\n    count = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E10",
+  "name": "Missing quotes around text",
+  "line": 9,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(last, count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(last, count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E11",
+  "name": "Missing value in a function call",
+  "line": 9,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\")\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\")\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E12",
+  "name": "Text and a number joined with +",
+  "line": 13,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\" + count)\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\" + count)\n"
+ },
+ {
+  "id": "E13",
+  "name": "List position past the end",
+  "line": 11,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 4:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 4:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E14",
+  "name": "Misspelled keyword",
+  "line": 7,
+  "code": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhlie count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhlie count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E15",
+  "name": "Assignment written backwards",
+  "line": 2,
+  "code": "names = [\"left\", \"right\", \"back\"]\n0 = count\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\n0 = count\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ },
+ {
+  "id": "E16",
+  "name": "Misspelled list command",
+  "line": 2,
+  "code": "names = [\"left\", \"right\", \"back\"]\nnames.apend(\"stop\")\ncount = 0\n\ndef show(label, value):\n    print(label, value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nprint(\"done\")\n",
+  "microbit": "names = [\"left\", \"right\", \"back\"]\nnames.apend(\"stop\")\ncount = 0\n\ndef show(label, value):\n    basic.show_string(label)\n    basic.show_number(value)\n\nwhile count < 3:\n    if count == 2:\n        show(\"last\", count)\n    else:\n        show(names[count], count)\n    count = count + 1\nbasic.show_string(\"done\")\n"
+ }
+]

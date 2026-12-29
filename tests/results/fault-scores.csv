@@ -1,0 +1,138 @@
+﻿No.,Group,Version 3,Version 3.1,Reason (version 3.1),Saved messages (version 3.1)
+1,Robot power wiring,Caught,Caught,"Names the swapped battery leads, but also says the LED has no path back to GND.","bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+bad: The Kitronik board has no power. Connect a supply or battery pack to its POWER screw terminals (+ and −).
+warn: The battery pack (BT1) leads are swapped. Red goes on a + rail (red line), black on a − rail (blue line).
+health bad: Pico has no power
+health bad: Kitronik board has no power
+health off: red LED (D2) is off right now
+bad: The red LED (D2) has no path back to GND. Connect its flat side (cathode) to GND, either straight or through a resistor.
+health warn: Ground not connected everywhere
+health warn: red LED (D2): red LED (D2) has no path back to GND."
+2,Robot power wiring,Partly caught,Caught,,"bad: The Kitronik board's + and − power wires are swapped. Swap the two wires at its POWER screw terminals.
+bad: The Kitronik board has no power. Connect a supply or battery pack to its POWER screw terminals (+ and −).
+health bad: Kitronik board has no power
+bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+health bad: Pico has no power
+health off: red LED (D2) is off right now"
+3,Robot power wiring,Partly caught,Caught,,"bad: The battery pack is shorted: a wire or part joins + straight to −. 
+bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+bad: The Kitronik board has no power. Connect a supply or battery pack to its POWER screw terminals (+ and −).
+warn: Motor supply is only 0.55 V. Use 3–10.8 V. 
+warn: The slide switch (SW1) has its legs in the same connected strip, so it can't switch anything. Turn it so that each leg sits in its own column.
+warn: The circuit is broken at the regulator (U3). Its VIN leg is in column 16, upper half, and nothing else is connected there.
+warn: The circuit is broken at the red LED (D2). Its long leg is in column 6, upper half, and nothing else is connected there.
+health bad: Pico has no power
+health bad: Kitronik board has no power
+health warn: The circuit has a break in it
+health bad: Too much current somewhere
+health warn: red LED (D2): circuit is broken at the red LED (D2)."
+4,Robot power wiring,Partly caught,Caught,,"bad: The battery pack (BT1) is shorted through the slide switch (SW1). The middle leg is on one side of the battery and an outer leg is on the other, so sliding the switch joins + to −. Put the + wire on an outer leg and take the output from the middle leg.
+bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+bad: The Kitronik board has no power. Connect a supply or battery pack to its POWER screw terminals (+ and −).
+warn: Motor supply is only 0.78 V. Use 3–10.8 V. 
+health bad: Pico has no power
+health bad: Kitronik board has no power
+health bad: Too much current somewhere
+health off: red LED (D2) is off right now"
+5,Robot power wiring,Partly caught,Caught,,"bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+bad: The regulator (U3) has its input and output swapped. The supply is on the middle leg (VOUT). Move it to leg 3 (VIN), and take 3.3 V from the middle leg.
+health bad: Pico has no power
+health off: red LED (D2) is off right now"
+6,Robot power wiring,Partly caught,Caught,,"bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+bad: The diode (D1) between the regulator and VSYS is in backwards. Turn it around so the end with the band points to VSYS.
+health bad: Pico has no power
+health off: red LED (D2) is off right now"
+7,Robot power wiring,Partly caught,Caught,,"bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+bad: The Pico's ground isn't connected to the battery's −. Run a jumper wire from a Pico GND pin (such as pin 38) to the − rail.
+health bad: Pico has no power
+health warn: Ground not connected everywhere
+health off: red LED (D2) is off right now"
+8,Robot power wiring,Caught,Caught,,"bad: VSYS is at 5.99 V. The Pico accepts 1.8–5.5 V there. 
+bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+health bad: Pico has no power
+health off: red LED (D1) is off right now"
+9,Breadboard basics,Caught,Caught,,"bad: This LED burned out from too much current. Press Repair and add a series resistor. 
+warn: Both legs of this resistor are in the same connected strip, so current skips it. Move one leg to a different column. 
+health bad: red LED (D1) burned out"
+10,Breadboard basics,Caught,Caught,,"bad: This LED burned out from too much current. Press Repair and add a series resistor. 
+health bad: red LED (D1) burned out"
+11,Breadboard basics,Partly caught,Caught,,"warn: The circuit is broken between the red LED (D1) and the 220 Ω resistor (R1). The short leg of D1 is in column 10, upper half, and the leg of R1 is in column 9, upper half. Put both in the same column, or join them with a jumper wire.
+health warn: The circuit has a break in it
+health warn: red LED (D1): circuit is broken between the red LED (D1) and the 220 Ω resistor (R1)."
+12,Breadboard basics,Partly caught,Caught,,"warn: The circuit is broken between the red LED (D1) and the 220 Ω resistor (R1). The short leg of D1 is in column 9, upper half, and the leg of R1 is in column 9, lower half. The two halves are not joined across the center gap, so add a jumper wire.
+health warn: The circuit has a break in it
+health warn: red LED (D1): circuit is broken between the red LED (D1) and the 220 Ω resistor (R1)."
+13,Breadboard basics,Caught,Caught,,"bad: The red LED (D1) is in backwards. Swap its legs: the long leg (anode, end 1) goes toward the GPIO pin or +, the flat side toward GND.
+health warn: red LED (D1): red LED (D1) is in backwards."
+14,Breadboard basics,Caught,Caught,,"bad: The battery pack is shorted: a wire or part joins + straight to −. 
+health bad: Too much current somewhere
+health off: red LED (D1) is off right now"
+15,Motors and servos,Caught,Caught,,warn: Motor (M1): the − (black) lead isn't plugged in. 
+16,Motors and servos,Missed,Missed,Valid circuit. The tool cannot know which way the wheel should turn.,
+17,Motors and servos,Caught,Caught,,"warn: The Kitronik board is switched off. Click its ON/OFF switch.
+health bad: Kitronik board has no power"
+18,Motors and servos,Caught,Caught,,"tip: Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM. 
+health off: GP15 is not set up until the program runs
+health off: servo (SV1) has power and waits for the program
+warn: Servo (SV1): No common ground. Connect the brown wire to a Pico GND. 
+health warn: Ground not connected everywhere
+health warn: servo (SV1): No common ground. Connect the brown wire to a Pico GND"
+19,Motors and servos,Caught,Caught,,"bad: Your code drives GP15 (line 5), but nothing is wired to GP15. Your servo (SV1) is on GP16. Change `15` to `16` on line 5, or move the wire to GP15 (Pico pin 20).
+tip: Servo (SV1): Orange wire is on GP16, but that pin is not set to PWM. 
+tip: Your servo (SV1) is on GP16, but your code never uses GP16. 
+health off: servo (SV1) has power and waits for the program
+health bad: Code pins don't match the wiring
+health warn: servo (SV1): Orange wire is on GP16, but that pin is not set to PWM
+[CARD] Your code drives GP15 (line 5), but nothing is wired to GP15.main.py · line 5Your servo (SV1) is on GP16. Change 15 to 16 on line 5, or move the wire to GP15 (Pico pin 20).Why?The pin number in your code must match the pin the part is wired to. Pin(16) only talks to GP16, even if the LED sits right next to it on GP15."
+20,Motors and servos,Partly caught,Partly caught,Caught on the 3.3 V pin. Nothing is reported on VBUS (5 V).,"warn: Servo (SV1): Supply too low (3.29 V); needs 4.8–6 V. 
+health off: GP15 is not set up until the program runs
+health warn: servo (SV1): Supply too low (3.29 V); needs 4.8–6 V
+--
+tip: Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM. 
+health off: GP15 is not set up until the program runs
+health off: servo (SV1) has power and waits for the program"
+21,Sensors and switches,Caught,Caught,,"bad: Your code reads GP26 (line 5), but nothing is wired to GP26. Your IR sensor (IR1) is on GP27. Change `26` to `27` on line 5, or move the wire to GP26 (Pico pin 31).
+tip: Your IR sensor (IR1) is on GP27, but your code never uses GP27. 
+health off: red LED (D1) is off right now
+health bad: Code pins don't match the wiring
+[CARD] Your code reads GP26 (line 5), but nothing is wired to GP26.main.py · line 5Your IR sensor (IR1) is on GP27. Change 26 to 27 on line 5, or move the wire to GP26 (Pico pin 31).Why?The pin number in your code must match the pin the part is wired to. Pin(16) only talks to GP16, even if the LED sits right next to it on GP15."
+22,Sensors and switches,Caught,Caught,,"bad: GP26 sees 5.00 V. Pico pins take 3.3 V at most; this would damage it. 
+warn: IR sensor (IR1): the GND (black) lead isn't plugged in. 
+health off: red LED (D1) is off right now"
+23,Sensors and switches,Caught,Caught,,"warn: IR sensor supply is 3.29 V. It needs 4.5–5.5 V; try VBUS (5 V) instead of 3V3. 
+health off: red LED (D1) is off right now"
+24,Sensors and switches,Caught,Caught,,"bad: Your code drives GP16 (line 4), but nothing is wired to GP16. Your red LED (D1) is on GP15. Change `16` to `15` on line 4, or move the wire to GP16 (Pico pin 21).
+tip: Your red LED (D1) is on GP15, but your code never uses GP15. 
+health off: red LED (D1) is off right now
+health bad: Code pins don't match the wiring
+[CARD] Your code drives GP16 (line 4), but nothing is wired to GP16.main.py · line 4Your red LED (D1) is on GP15. Change 16 to 15 on line 4, or move the wire to GP16 (Pico pin 21).Why?The pin number in your code must match the pin the part is wired to. Pin(16) only talks to GP16, even if the LED sits right next to it on GP15."
+25,Sensors and switches,Missed,Missed,Valid wiring. Only a tip that the NO lead is unplugged.,"tip: Micro switch (SW1): the NO (red) lead isn't plugged in (fine if you do not need it). 
+health off: red LED (D1) is off right now"
+26,Sensors and switches,Missed,Caught,,"warn: The circuit is broken at the micro switch (SW1). Its COM (black) lead is in column 40, upper half, and nothing else is connected there.
+tip: Micro switch (SW1): the NC (blue) lead isn't plugged in (fine if you do not need it). 
+health warn: The circuit has a break in it
+health off: red LED (D1) is off right now
+health off: GP18 is not set up until the program runs"
+27,Sensors and switches,Caught,Caught,,"bad: GP18 reads the micro switch but has no pull-up, so it will read random values. Use `Pin(18, Pin.IN, Pin.PULL_UP)`. Then pressed = 0 and released = 1.
+tip: Micro switch (SW1): the NC (blue) lead isn't plugged in (fine if you do not need it). 
+health off: red LED (D1) is off right now
+health off: GP18 is not set up until the program runs
+health bad: Code pins don't match the wiring
+health warn: GP18 is floating
+[CARD] GP18 reads the micro switch but has no pull-up, so it will read random values.main.py · line 4Use Pin(18, Pin.IN, Pin.PULL_UP). Then pressed = 0 and released = 1.Why?An input pin connected to nothing ""floats"" and picks up electrical noise, so it reads random 0s and 1s. A pull-up holds it at 1 until the switch connects it to GND (0)."
+28,Sensors and switches,Partly caught,Caught,,"tip: Micro switch (SW1): the NC (blue) lead isn't plugged in (fine if you do not need it). 
+bad: The battery pack (BT1) is shorted through the micro switch (SW1). In this position the switch joins COM to NO, and those leads go to + and −. Put the switch in line with the part it controls instead.
+health bad: Too much current somewhere
+health off: red LED (D1) is off right now"
+29,Code,Caught,Caught,,"bad: main.py, line 6: Missing `:` at the end of this `def` line. Lines that start with `def` end with a colon, e.g. `def blink():`
+[CARD] Missing : at the end of this def line.main.py · line 6Lines that start with def end with a colon, e.g. def blink():Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line."
+30,Code,Caught,Caught,,"bad: main.py, line 2: Use `==` to compare, not `=`. A single `=` stores a value. To check if two things are equal, write `==`, e.g. `if x == 5:`
+[CARD] Use == to compare, not =.main.py · line 2A single = stores a value. To check if two things are equal, write ==, e.g. if x == 5:Why?In Python, = stores a value and == compares two values."
+31,Code,Partly caught,Caught,,"bad: main.py, line 7: This line needs to be indented. It comes right after the `def` on line 6, which ends with a colon. Put 4 spaces in front of every line that belongs to that `def`.
+[CARD] This line needs to be indented.main.py · line 7It comes right after the def on line 6, which ends with a colon. Put 4 spaces in front of every line that belongs to that def.Why?Python uses the spaces at the start of a line to group lines under if, for, while and def. Lines in the same group must line up exactly."
+32,Code,Missed,Missed,Valid code. The program finishes with no message.,"tip: Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM. 
+health off: GP15 is not set up until the program runs
+health off: servo (SV1) has power and waits for the program"
+33,Code,Missed,Missed,"Only ""Time limit reached"", which correct programs also show.","tip: Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM. 
+health off: GP15 is not set up until the program runs
+health off: servo (SV1) has power and waits for the program"

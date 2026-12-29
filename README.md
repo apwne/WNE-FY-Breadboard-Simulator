@@ -94,6 +94,7 @@ Press **Code** in the toolbar to open the editor.
 | `mpy-worker.js` | Runs MicroPython in a background thread and provides the simulated `machine` and `time` modules |
 | `micropython/` | MicroPython 1.29 WebAssembly build (`@micropython/micropython-webassembly-pyscript`), MIT licence |
 | `coi-sw.js` | Service worker that enables live inputs on GitHub Pages |
+| `tests/` | Planted faults, correct circuits and code errors used to check the messages, with scores |
 
 ## Notes
 

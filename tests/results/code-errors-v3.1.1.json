@@ -1,0 +1,219 @@
+[
+ {
+  "id": "E0",
+  "name": "Correct program",
+  "line": null,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "left 0",
+   "right 1",
+   "last 2",
+   "done",
+   "Program finished after 0.0 s."
+  ],
+  "mark": ""
+ },
+ {
+  "id": "E1",
+  "name": "Missing comma between two values",
+  "line": 9,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "[CARD] Python can't read this line.main.py · line 9Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 9\nSyntaxError: invalid syntax",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 9: Python can't read this line."
+ },
+ {
+  "id": "E2",
+  "name": "Missing closing quote",
+  "line": 13,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   "[CARD] This line has a quote that is never closed.main.py · line 13Text needs a quote at both ends, e.g. print(\"hello\").Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.",
+   "Fix this line, then press Run again."
+  ],
+  "mark": "line 13: This line has a quote that is never closed."
+ },
+ {
+  "id": "E3",
+  "name": "= instead of == in an if",
+  "line": 8,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   "[CARD] Use == to compare, not =.main.py · line 8A single = stores a value. To check if two things are equal, write ==, e.g. if x == 5:Why?In Python, = stores a value and == compares two values.",
+   "Fix this line, then press Run again."
+  ],
+  "mark": "line 8: Use `==` to compare, not `=`."
+ },
+ {
+  "id": "E4",
+  "name": "Missing closing bracket",
+  "line": 9,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   "[CARD] The ( on this line is never closed.main.py · line 9Add the matching ).Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.",
+   "Fix this line, then press Run again."
+  ],
+  "mark": "line 9: The `(` on this line is never closed."
+ },
+ {
+  "id": "E5",
+  "name": "Extra closing bracket",
+  "line": 9,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   "[CARD] This line has an extra ).main.py · line 9Remove it, or add the matching opening bracket.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.",
+   "Fix this line, then press Run again."
+  ],
+  "mark": "line 9: This line has an extra `)`."
+ },
+ {
+  "id": "E6",
+  "name": "Misspelled variable",
+  "line": 12,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "left 0",
+   "[CARD] cuont isn't defined.main.py · line 12Did you mean count? Python is case-sensitive.Why?Python only knows names you have created (with =), imported, or defined with def. Spelling and capital letters must match exactly.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 12, in <module>\nNameError: name 'cuont' isn't defined",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 12: `cuont` isn't defined."
+ },
+ {
+  "id": "E7",
+  "name": "Capital letter in a command",
+  "line": 13,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "left 0",
+   "right 1",
+   "last 2",
+   "[CARD] Print isn't defined.main.py · line 13Did you mean print? Python is case-sensitive.Why?Python only knows names you have created (with =), imported, or defined with def. Spelling and capital letters must match exactly.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 13, in <module>\nNameError: name 'Print' isn't defined",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 13: `Print` isn't defined."
+ },
+ {
+  "id": "E8",
+  "name": "Line indented by the wrong amount",
+  "line": 12,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "[CARD] This line's indentation doesn't line up with the lines above.main.py · line 11Use the same number of spaces as the block it belongs to.Why?Python uses the spaces at the start of a line to group lines under if, for, while and def. Lines in the same group must line up exactly.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 11\nIndentationError: unindent doesn't match any outer indent level",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 11: This line's indentation doesn't line up with the lines above."
+ },
+ {
+  "id": "E9",
+  "name": "Line indented for no reason",
+  "line": 2,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "[CARD] This line is indented more than it should be.main.py · line 2Line it up with the code above it.Why?Python uses the spaces at the start of a line to group lines under if, for, while and def. Lines in the same group must line up exactly.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 2\nIndentationError: unexpected indent",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 2: This line is indented more than it should be."
+ },
+ {
+  "id": "E10",
+  "name": "Missing quotes around text",
+  "line": 9,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "left 0",
+   "right 1",
+   "[CARD] last isn't defined.main.py · line 9Did you mean list? Python is case-sensitive.Why?Python only knows names you have created (with =), imported, or defined with def. Spelling and capital letters must match exactly.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 9, in <module>\nNameError: name 'last' isn't defined",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 9: `last` isn't defined."
+ },
+ {
+  "id": "E11",
+  "name": "Missing value in a function call",
+  "line": 9,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "left 0",
+   "right 1",
+   "[CARD] A function on this line got the wrong number of values.main.py · line 9Count the values inside the brackets and compare with what the function needs.Why?Every function expects certain inputs. Too many, too few, or the wrong kind (text instead of a number) makes Python stop.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 9, in <module>\nTypeError: show() takes 2 positional arguments but 1 were given",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 9: A function on this line got the wrong number of values."
+ },
+ {
+  "id": "E12",
+  "name": "Text and a number joined with +",
+  "line": 13,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "left 0",
+   "right 1",
+   "last 2",
+   "[CARD] Can't use + with text and a whole number.main.py · line 13Use str(number) to join a number to text, or int(text) to do maths with text.Why?Every function expects certain inputs. Too many, too few, or the wrong kind (text instead of a number) makes Python stop.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 13, in <module>\nTypeError: unsupported types for __add__: 'str', 'int'",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 13: Can't use `+` with text and a whole number."
+ },
+ {
+  "id": "E13",
+  "name": "List position past the end",
+  "line": 11,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "left 0",
+   "right 1",
+   "last 2",
+   "[CARD] That position is past the end of the list.main.py · line 11Lists start at 0, so the last item of a 3-item list is [2].Why?Lists are numbered from 0. Asking for a position past the end means there is nothing there to give back.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 11, in <module>\nIndexError: list index out of range",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 11: That position is past the end of the list."
+ },
+ {
+  "id": "E14",
+  "name": "Misspelled keyword",
+  "line": 7,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "[CARD] Python can't read this line.main.py · line 7Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 7\nSyntaxError: invalid syntax",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 7: Python can't read this line."
+ },
+ {
+  "id": "E15",
+  "name": "Assignment written backwards",
+  "line": 2,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "[CARD] Python can't read this line.main.py · line 2Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):\n  File \"main.py\", line 2, in <module>\nSyntaxError: can't assign to expression",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 2: Python can't read this line."
+ },
+ {
+  "id": "E16",
+  "name": "Misspelled list command",
+  "line": 2,
+  "console": [
+   "MicroPython 1.29 with a simulated machine module: Pin, PWM, ADC, Timer and time. The WNE103 class library is built in. Ctrl+Enter runs main.py.",
+   ">>> Running main.py on the Pico 2 WH on the breadboard…",
+   "[CARD] list has no apend.main.py · line 2Did you mean append?Why?After a dot, Python looks for something that belongs to that object. Each kind of object has its own list: a Pin has on(), off(), toggle() and value().Show full errorTraceback (most recent call last):\n  File \"main.py\", line 2, in <module>\nAttributeError: 'list' object has no attribute 'apend'",
+   "The program stopped with an error, so the pins were reset."
+  ],
+  "mark": "line 2: `list` has no `apend`."
+ }
+]

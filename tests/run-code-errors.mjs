@@ -1,0 +1,10 @@
+import {chromium} from 'playwright';import fs from 'fs';import {srv} from './server.mjs';
+const out=process.argv[2],cs=JSON.parse(fs.readFileSync('code-error-cases.json'));fs.mkdirSync(out,{recursive:true});
+await new Promise(r=>srv.listen(+process.env.PORT||8123,r));
+const b=await chromium.launch();
+const res=[];const q=[...cs];
+await Promise.all([1,2,3].map(async()=>{const cx=await b.newContext({viewport:{width:1700,height:950}});const pg=await cx.newPage();await pg.goto('http://localhost:'+(process.env.PORT||8123)+'/');await pg.waitForTimeout(1500);await pg.addScriptTag({content:fs.readFileSync('cases.js','utf8')});
+for(let c;c=q.shift();){await pg.evaluate(c=>{loadCase(CASES.findIndex(x=>x[0]==='B1'));code.files['main.py']=c.code;con.textContent='';openFile('main.py');setPane('code');runCode();},c);await pg.waitForTimeout(3500);
+const o=await pg.evaluate(()=>({console:[...con.children].map(d=>(d.classList.contains('ccard')?'[CARD] ':'')+d.textContent),mark:errLine?`line ${errLine}: ${errMsg}`:''}));res.push({id:c.id,name:c.name,line:c.line,...o});await pg.screenshot({path:`${out}/${c.id}.png`});}}));
+res.sort((a,b)=>a.id.slice(1)-b.id.slice(1));fs.writeFileSync(out+'/raw.json',JSON.stringify(res,null,1));await b.close();srv.close();
+for(const r of res)console.log(r.id,r.name,r.line,'\n  ',r.mark,'\n  ',r.console.filter(x=>x.startsWith('[CARD]')).join(' || ').slice(0,420)||r.console.join(' / ').slice(0,300));

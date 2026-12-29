@@ -1,0 +1,90 @@
+﻿Case,Version 3,Version 3.1,Messages (version 3),Messages (version 3.1)
+N1,Partly caught,Caught,"tip: Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM. 
+health warn: GP15 is floating
+health warn: servo (SV1): Orange wire is on GP15, but that pin is not set to PWM
+[CARD] Python can't read this line.main.py · line 9Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):
+  File ""main.py"", line 9
+SyntaxError: invalid syntax","bad: main.py, line 9: This line needs to be indented. It comes right after the `while` on line 8, which ends with a colon. Put 4 spaces in front of every line that belongs to that `while`.
+tip: Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM. 
+health off: GP15 is not set up until the program runs
+health off: servo (SV1) has power and waits for the program
+[CARD] This line needs to be indented.main.py · line 9It comes right after the while on line 8, which ends with a colon. Put 4 spaces in front of every line that belongs to that while.Why?Python uses the spaces at the start of a line to group lines under if, for, while and def. Lines in the same group must line up exactly."
+N2,Partly caught,Caught,"tip: Micro switch (SW1): the NC (blue) lead isn't plugged in (fine if you do not need it). 
+health off: red LED (D1) is off right now
+health warn: GP18 is floating
+[CARD] Python can't read this line.main.py · line 12Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):
+  File ""main.py"", line 12
+SyntaxError: invalid syntax","bad: main.py, line 12: This line needs to be indented. It comes right after the `else` on line 11, which ends with a colon. Put 4 spaces in front of every line that belongs to that `else`.
+tip: Micro switch (SW1): the NC (blue) lead isn't plugged in (fine if you do not need it). 
+health off: red LED (D1) is off right now
+health off: GP18 is not set up until the program runs
+[CARD] This line needs to be indented.main.py · line 12It comes right after the else on line 11, which ends with a colon. Put 4 spaces in front of every line that belongs to that else.Why?Python uses the spaces at the start of a line to group lines under if, for, while and def. Lines in the same group must line up exactly."
+N3,Partly caught,Caught,"health off: red LED (D1) is off right now
+[CARD] Python can't read this line.main.py · line 9Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):
+  File ""main.py"", line 9
+SyntaxError: invalid syntax","bad: main.py, line 9: This line needs to be indented. It comes right after the `while` on line 6, which ends with a colon. Put 4 spaces in front of every line that belongs to that `while`.
+health off: red LED (D1) is off right now
+[CARD] This line needs to be indented.main.py · line 9It comes right after the while on line 6, which ends with a colon. Put 4 spaces in front of every line that belongs to that while.Why?Python uses the spaces at the start of a line to group lines under if, for, while and def. Lines in the same group must line up exactly."
+N4,Partly caught,Caught,health off: red LED (D1) is off right now,"warn: The circuit is broken at the 220 Ω resistor (R1). Its leg is in column 13, upper half, and nothing else is connected there.
+health warn: The circuit has a break in it
+health off: red LED (D1) is off right now"
+N5,Partly caught,Caught,"bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+health bad: Pico has no power
+health off: red LED (D2) is off right now","bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+warn: The circuit is broken at the diode (D1). Its plain end is in column 17, upper half, and nothing else is connected there.
+health bad: Pico has no power
+health warn: The circuit has a break in it
+health off: red LED (D2) is off right now"
+N6,Partly caught,Caught,"warn: Input is 1.90 V. The LD1117-3.3 needs at least 4.4 V to hold 3.3 V. 
+bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+health bad: Pico has no power
+health off: red LED (D2) is off right now","warn: Input is 1.90 V. The LD1117-3.3 needs at least 4.4 V to hold 3.3 V. 
+warn: The circuit is broken at the regulator (U3). Its GND leg is in column 14, upper half, and nothing else is connected there.
+health warn: The circuit has a break in it
+bad: The Pico has no power. Select it and tick ""USB cable plugged in"", or feed 1.8–5.5 V into VSYS.
+health bad: Pico has no power
+health off: red LED (D2) is off right now"
+N7,Caught,Caught,"bad: Your code reads GP26 (line 5), but nothing is wired to GP26. Wire something to GP26 (Pico pin 31), or check the pin number.
+health off: red LED (D1) is off right now
+health bad: Code pins don't match the wiring
+[CARD] Your code reads GP26 (line 5), but nothing is wired to GP26.main.py · line 5Wire something to GP26 (Pico pin 31), or check the pin number.Why?The pin number in your code must match the pin the part is wired to. Pin(16) only talks to GP16, even if the LED sits right next to it on GP15.","bad: Your code reads GP26 (line 5), but nothing is wired to GP26. Wire something to GP26 (Pico pin 31), or check the pin number.
+warn: The circuit is broken at the IR sensor (IR1). Its Vo (yellow) lead is in column 35, upper half, and nothing else is connected there.
+health warn: The circuit has a break in it
+health off: red LED (D1) is off right now
+health bad: Code pins don't match the wiring
+[CARD] Your code reads GP26 (line 5), but nothing is wired to GP26.main.py · line 5Wire something to GP26 (Pico pin 31), or check the pin number.Why?The pin number in your code must match the pin the part is wired to. Pin(16) only talks to GP16, even if the LED sits right next to it on GP15."
+N8,Partly caught,Caught,"warn: Servo (SV1): No power on the red and brown wires. 
+health warn: GP15 is floating
+health warn: servo (SV1): No power on the red and brown wires","warn: The circuit is broken at the servo (SV1). Its GND (brown) lead is in column 35, lower half, and nothing else is connected there.
+warn: Servo (SV1): No power on the red and brown wires. 
+health warn: The circuit has a break in it
+health off: GP15 is not set up until the program runs
+health warn: servo (SV1): No power on the red and brown wires"
+N9,Caught,Caught,"bad: The red LED (D2) is in backwards. Swap its legs: the long leg (anode, end 1) goes toward the GPIO pin or +, the flat side toward GND.
+health warn: red LED (D2): red LED (D2) is in backwards.","bad: The red LED (D2) is in backwards. Swap its legs: the long leg (anode, end 1) goes toward the GPIO pin or +, the flat side toward GND.
+health warn: red LED (D2): red LED (D2) is in backwards."
+N10,Missed,Caught,,"bad: The regulator (U1) has its input and output swapped. The supply is on the middle leg (VOUT). Move it to leg 3 (VIN), and take 3.3 V from the middle leg.
+warn: The circuit is broken at the regulator (U1). Its VIN leg is in column 12, upper half, and nothing else is connected there.
+health warn: The circuit has a break in it"
+N11,Partly caught,Caught,"health warn: D2 has no current-limiting resistor
+bad: The battery pack is shorted: a wire or part joins + straight to −. 
+health bad: Too much current somewhere
+health off: red LED (D1) is off right now
+health off: red LED (D2) is off right now","bad: The battery pack (BT1) is shorted through the slide switch (SW1). The middle leg is on one side of the battery and an outer leg is on the other, so sliding the switch joins + to −. Put the + wire on an outer leg and take the output from the middle leg.
+health bad: Too much current somewhere
+health off: red LED (D1) is off right now
+health off: red LED (D2) is off right now"
+N12,Partly caught,Caught,"tip: Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM. 
+health warn: GP15 is floating
+health warn: servo (SV1): Orange wire is on GP15, but that pin is not set to PWM
+[CARD] Python can't read this line.main.py · line 8Check this line and the one above it for a missing :, bracket or quote.Why?Python reads code like a sentence with strict grammar. A missing colon, bracket or quote means it can't understand the line.Show full errorTraceback (most recent call last):
+  File ""main.py"", line 8
+SyntaxError: invalid syntax","bad: main.py, line 8: This line needs to be indented. It comes right after the `for` on line 7, which ends with a colon. Put 4 spaces in front of every line that belongs to that `for`.
+tip: Servo (SV1): Orange wire is on GP15, but that pin is not set to PWM. 
+health off: GP15 is not set up until the program runs
+health off: servo (SV1) has power and waits for the program
+[CARD] This line needs to be indented.main.py · line 8It comes right after the for on line 7, which ends with a colon. Put 4 spaces in front of every line that belongs to that for.Why?Python uses the spaces at the start of a line to group lines under if, for, while and def. Lines in the same group must line up exactly."
+K1,No warning,No warning,health off: red LED (D1) is off right now,health off: red LED (D1) is off right now
+K2,No warning,No warning,health off: red LED (D2) is off right now,health off: red LED (D2) is off right now
+K3,No warning,No warning,,
+K4,False alarm,No warning,health warn: D2 has no current-limiting resistor,

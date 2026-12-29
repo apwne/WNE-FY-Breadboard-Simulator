@@ -98,7 +98,7 @@ kbd{font-family:var(--font-mono);font-size:11px;background:var(--chip);border:1p
 #cv text{font-family:var(--font-mono);pointer-events:none}
 .zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:4px}
 .zoom .btn{width:32px;height:32px;padding:0;font-size:16px;font-weight:600}
-.hint{pointer-events:none;position:absolute;left:10px;bottom:10px;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 9px;max-width:calc(100% - 70px)}
+#hint{pointer-events:none;position:absolute;left:10px;bottom:10px;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 9px;max-width:calc(100% - 70px)}
 .tip{position:absolute;pointer-events:none;background:#121a19;color:#eef6f4;font:12px/1.35 var(--font-mono);padding:6px 8px;border-radius:6px;white-space:nowrap;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .tip b{color:#7fe3d3;font-weight:600}
 
@@ -377,7 +377,7 @@ input[type=number]{width:96px;font-family:var(--font-mono);font-size:12.5px}
   .bin-item{width:78px;flex:none;touch-action:pan-x}
   .wirebox{flex:none;width:150px}
   .stage{height:52vh;min-height:320px}
-  .hint{display:none}
+  #hint{display:none}
   .tools{margin-left:0}
 }
 @media (prefers-reduced-motion: reduce){ .flow{stroke-dasharray:none;opacity:.6} }
@@ -1181,12 +1181,16 @@ function updateReadouts(){
 function renderStatus(){
   const st=$('#status'); const w=sim.warns, fl=sim.flashes; let h='';
   let ci=[]; try{ ci=codeCircuitIssues().filter(x=>x.lv==='bad'); }catch(e){}
-  const lv = w.some(x=>x.lv==='bad')||fl.length||ci.length ? 'bad' : w.length ? 'warn' : 'ok';
+  const hasSrc=parts.some(p=>p.type==='psu'||p.type==='batt'||(p.type==='pico'&&p.props.usb)||(p.type==='driver'));
+  // Problems that only the Check tab spells out
+  let more=[]; if(hasSrc) try{ const shown=new Set([...w.map(x=>x.msg),...ci.map(x=>x.title)]); more=allIssues().filter(x=>x.lv!=='tip'&&!shown.has(x.title)); }catch(e){}
+  const lv = w.some(x=>x.lv==='bad')||fl.length||ci.length||more.some(x=>x.lv==='bad') ? 'bad' : w.length||more.length ? 'warn' : 'ok';
   h+=`<span class="dot ${lv}"></span>`;
   if(ci.length) h+=`<button data-check="1">${esc(ci[0].title)}${ci.length>1?` (+${ci.length-1} more)`:''}</button>`;
   if(fl.length) h+=fl.map(f=>`<button class="flash" data-pid="${f.pid}">${esc(f.msg)}</button>`).join('');
   if(w.length) h+=w.slice(0,3).map(x=>`<button data-pid="${x.pid}">${esc(x.msg)}</button>`).join('')+(w.length>3?`<span>+${w.length-3} more</span>`:'');
-  if(!w.length&&!fl.length&&!ci.length){ const hasSrc=parts.some(p=>p.type==='psu'||p.type==='batt'||(p.type==='pico'&&p.props.usb)||(p.type==='driver')); h+=`<span>${parts.length} part${parts.length===1?'':'s'} · ${hasSrc?'no problems found':'add a power supply or plug in the Pico’s USB'}</span>`; }
+  if(more.length) h+=`<button data-check="1">${more.length}${w.length||ci.length?' more':''} problem${more.length===1?'':'s'} found. See Check circuit.</button>`;
+  if(!w.length&&!fl.length&&!ci.length&&!more.length){ h+=`<span>${parts.length} part${parts.length===1?'':'s'} · ${hasSrc?'no problems found':'add a power supply or plug in the Pico’s USB'}</span>`; }
   st.innerHTML=h;
 }
 
@@ -2685,11 +2689,13 @@ function circuitIssues(){ const WN=wireNetFn(), out=[], des=designators(), {gnd,
 
 /* Check tab */
 let chkItems=[];
-function renderCheck(){ if(paneTab!=='check') return;
+/* Everything the Check tab lists. The status line counts the same list, so the two always agree. */
+function allIssues(){
   const lint=lintPy(code.files['main.py']||'').map(l=>({lv:l.lv||'bad',title:`main.py, line ${l.line}: ${l.title}`,hint:l.hint,line:l.line,grp:'Code'}));
   const rank={bad:0,warn:1,tip:2}, seen=new Set();
-  chkItems=[...circuitIssues().map(x=>({...x,grp:'Circuit'})),...codeCircuitIssues().map(x=>({...x,grp:'Code and wiring'})),...lint].filter(x=>!seen.has(x.title)&&seen.add(x.title));
-  chkItems.sort((a,b)=>rank[a.lv]-rank[b.lv]);
+  const items=[...circuitIssues().map(x=>({...x,grp:'Circuit'})),...codeCircuitIssues().map(x=>({...x,grp:'Code and wiring'})),...lint].filter(x=>!seen.has(x.title)&&seen.add(x.title));
+  return items.sort((a,b)=>rank[a.lv]-rank[b.lv]); }
+function renderCheck(){ if(paneTab!=='check') return; chkItems=allIssues();
   const box=$('#chkList');
   if(!chkItems.length){ box.innerHTML=healthHTML()+'<div class="chk-ok">No problems found. Power, wiring and the pins in your code all line up.</div>'; return; }
   let h=''; for(const g of ['Circuit','Code and wiring','Code']){ const its=chkItems.map((x,i)=>[x,i]).filter(([x])=>x.grp===g); if(!its.length) continue;
