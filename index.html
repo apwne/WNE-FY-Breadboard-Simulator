@@ -2443,8 +2443,13 @@ const SIGS={motorOn:"motorOn(motor, direction, speed), e.g. `board.motorOn(1, 'f
 const COLON_EG={if:'if x > 5:',elif:'elif x > 2:',else:'else:',for:'for i in range(10):',while:'while True:',def:'def blink():',class:'class Robot:',try:'try:',except:'except:',finally:'finally:',with:'with open(name) as f:'};
 
 /* A quick look at the code before it runs, for the mistakes beginners make most. */
-function lintPy(src){ const out=[], lines=src.split('\n'), stack=[]; let triple=null;
+function lintPy(src){ const out=[], lines=src.split('\n'), stack=[]; let triple=null, first=true, stmt=null, block=null;
+  const width=l=>l.match(/^[ \t]*/)[0].replace(/\t/g,'        ').length;
   for(let li=0;li<lines.length;li++){ const L=lines[li]; let i=0;
+    // The first statement after a line ending in ":" must be indented further than that line.
+    if(first&&!stack.length&&!triple&&/^\s*[^\s#]/.test(L)){ stmt={ind:width(L),kw:(L.match(/^\s*(if|elif|else|for|while|def|class|try|except|finally|with)\b/)||[])[1]};
+      if(block&&stmt.ind<=block.ind) out.push({line:li+1,title:'This line needs to be indented.',hint:`It comes right after the \`${block.kw}\` on line ${block.line}, which ends with a colon. Put 4 spaces in front of every line that belongs to that \`${block.kw}\`.`});
+      block=null; }
     while(i<L.length){ const ch=L[i];
       if(triple){ const e=L.indexOf(triple,i); if(e<0){ i=L.length; break; } i=e+3; triple=null; continue; }
       if(ch==='#') break;
@@ -2456,8 +2461,10 @@ function lintPy(src){ const out=[], lines=src.split('\n'), stack=[]; let triple=
       else if(')]}'.includes(ch)){ const open=stack.pop(), want={')':'(',']':'[','}':'{'}[ch];
         if(!open||open.ch!==want){ out.push({line:li+1,title:`This line has an extra \`${ch}\`.`,hint:open?`It doesn't match the \`${open.ch}\` opened on line ${open.line}.`:'Remove it, or add the matching opening bracket.'}); return out; } }
       i++; }
+    if(L.trim()) first=!stack.length&&!triple&&!/\\\s*$/.test(L);
     if(stack.length||triple) continue;
-    const code=L.replace(/#.*$/,'').trimEnd(), bare=code.replace(/(["'])(?:\\.|(?!\1).)*\1/g,'""');
+    const code=L.replace(/#.*$/,'').trimEnd(), bare=code.replace(/(["'])(?:\\.|(?!\1).)*\1/g,'""').replace(/#.*$/,'').trimEnd();
+    if(first&&stmt&&stmt.kw&&bare.endsWith(':')) block={ind:stmt.ind,kw:stmt.kw,line:li+1};
     const m=bare.match(/^\s*(if|elif|else|for|while|def|class|try|except|finally|with)\b/);
     if(m&&!bare.endsWith(':')&&!bare.endsWith('\\')&&!/:\s*\S/.test(bare)) out.push({line:li+1,title:`Missing \`:\` at the end of this \`${m[1]}\` line.`,hint:`Lines that start with \`${m[1]}\` end with a colon, e.g. \`${COLON_EG[m[1]]}\``});
     const cond=bare.match(/^\s*(?:if|elif|while)\b([^(]*?):?\s*$/);
@@ -2467,7 +2474,7 @@ function lintPy(src){ const out=[], lines=src.split('\n'), stack=[]; let triple=
   if(stack.length){ const o=stack[stack.length-1]; out.push({line:o.line,title:`The \`${o.ch}\` on this line is never closed.`,hint:`Add the matching \`${({'(':')','[':']','{':'}'})[o.ch]}\`.`}); }
   const tabL=lines.findIndex(l=>/^\t/.test(l)), spL=lines.findIndex(l=>/^ +\S/.test(l));
   if(tabL>=0&&spL>=0) out.push({line:tabL+1,lv:'warn',title:'This file mixes tabs and spaces for indenting.',hint:'Use 4 spaces everywhere. The Tab key in this editor already types spaces.'});
-  return out; }
+  out.sort((a,b)=>a.line-b.line); return out; }
 
 /* Turn a MicroPython traceback into one plain sentence and a hint. */
 function explainPy(msg){
@@ -2611,25 +2618,68 @@ function codeCircuitIssues(){ const issues=[], p=committed(code.target); if(!p) 
     else if(p.props.pins==='kitronik') issues.push({lv:'warn',title:'`KitronikPicoMotor()` uses GP12/13 and GP9/8, but this board is set to Kitronik standard wiring.',hint:'Select the board and choose "WNE robot" wiring.',line:mot.line,pids:[p.id]}); }
   return issues; }
 
+/* Leads that sit in a row with nothing else in it, so the circuit stops there. A part with no lead joined to anything yet is left alone. */
+function deadEnds(WN){ const cnt=new Map(), src=new Set(), add=k=>{ k=WN(k); cnt.set(k,(cnt.get(k)||0)+1); return k; };
+  for(const p of parts){ if(p.type==='wire'||p.type==='meter') continue; partAtts(p).forEach((_,i)=>add(nodeOf(p,i)));
+    if(p.type==='batt'||p.type==='psu') [0,1].forEach(i=>src.add(WN(nodeOf(p,i))));
+    if(p.type==='driver') DEF.driver.terms.forEach((_,i)=>src.add(WN(`T${p.id}.${i}`))); }
+  const alone=(p,i)=>{ const k=nodeOf(p,i); return !k.startsWith('R')&&!src.has(WN(k))&&cnt.get(WN(k))===1; }, out=[];
+  for(const p of parts){ if(['wire','meter','pico','driver','batt','psu'].includes(p.type)) continue;
+    const at=partAtts(p), ends=at.map((a,i)=>({a,i})).filter(({a,i})=>a&&a.k==='h'&&!(p.type==='slide'&&i!==1)&&!(p.type==='reg'&&i===1));
+    const dead=ends.filter(e=>alone(p,e.i)); if(!dead.length||at.every((a,i)=>!a||a.k==='f'||alone(p,i))) continue;
+    dead.forEach(e=>out.push({p,i:e.i,a:e.a})); }
+  return out; }
+/* The switch that joins two nets in its present position, if there is one. */
+function shortSwitch(WN,x,y){ const sw=[]; for(const p of parts){ if(p.type==='slide') sw.push([p,1,p.props.pos?2:0]); if(p.type==='micro') sw.push([p,0,(p._pressed||p.props.latched)?1:2]); }
+  const hit=sw.find(([p,a,b])=>{ const m=WN(nodeOf(p,a)), n=WN(nodeOf(p,b)); return (m===x&&n===y)||(m===y&&n===x); }); return hit&&hit[0]; }
+/* Resistor in the same single path as an LED, looking through other parts in series. */
+function seriesResistor(L,WN){ const idx=new Map(), ok=p=>['led','resistor','diode','slide','micro','thermistor'].includes(p.type), {gnd,pwr}=powerNets(WN);
+  for(const p of parts){ if(p.type==='wire'||p.type==='meter') continue; partAtts(p).forEach((_,i)=>{ const n=WN(nodeOf(p,i)); if(!idx.has(n)) idx.set(n,[]); idx.get(n).push({p,i}); }); }
+  for(const s of [0,1]){ let p=L, i=s; const seen=new Set([L.id]);
+    for(;;){ const n=WN(nodeOf(p,i)), at=(idx.get(n)||[]).filter(e=>e.p!==p); const R=at.find(e=>e.p.type==='resistor'&&!e.p.props.burnt&&WN(nodeOf(e.p,0))!==WN(nodeOf(e.p,1)));
+      if(R&&(p===L||at.length===1)) return R.p;
+      if(at.length!==1||gnd.has(n)||pwr.has(n)||!ok(at[0].p)||seen.has(at[0].p.id)) break;
+      const e=at[0]; seen.add(e.p.id); if(e.p.type==='slide'||e.p.type==='micro'){ const [c,o]=e.p.type==='slide'?[1,e.p.props.pos?2:0]:[0,(e.p._pressed||e.p.props.latched)?1:2]; if(e.i===c) i=o; else if(e.i===o) i=c; else break; } else i=1-e.i; p=e.p; } }
+  return null; }
+
 function circuitIssues(){ const WN=wireNetFn(), out=[], des=designators(), {gnd,pwr}=powerNets(WN);
-  for(const w of sim.warns) out.push({lv:w.lv,title:w.msg,pids:[w.pid]});
+  const packs=parts.filter(p=>p.type==='psu'||p.type==='batt');
+  const leadsSwapped=p=>{ const [a,b]=p.ends; return a&&a.k==='h'&&(a.r===1||a.r===17)&&b&&b.k==='h'&&(b.r===0||b.r===16); }, anySwap=packs.some(leadsSwapped);
+  for(const w of sim.warns){ const x={lv:w.lv,title:w.msg,pids:[w.pid]}, src=packs.find(p=>p.id===w.pid);
+    if(src&&/shorted|Short circuit/.test(w.msg)){ const a=WN(nodeOf(src,0)), b=WN(nodeOf(src,1)), sw=a!==b&&shortSwitch(WN,a,b);
+      if(sw){ x.title=`The ${partLabel(src,des)} is shorted through the ${partLabel(sw,des)}.`; x.pids=[src.id,sw.id];
+        x.hint=sw.type==='slide'?'The middle leg is on one side of the battery and an outer leg is on the other, so sliding the switch joins + to −. Put the + wire on an outer leg and take the output from the middle leg.':`In this position the switch joins COM to ${(sw._pressed||sw.props.latched)?'NO':'NC'}, and those leads go to + and −. Put the switch in line with the part it controls instead.`; } }
+    out.push(x); }
+  for(const p of parts.filter(p=>p.type==='slide')){ const n=[0,1,2].map(i=>nodeOf(p,i)); if(n[0]===n[1]||n[1]===n[2]) out.push({lv:'warn',title:`The ${partLabel(p,des)} has its legs in the same connected strip, so it can't switch anything.`,hint:'Turn it so that each leg sits in its own column.',pids:[p.id]}); }
   const real=parts.filter(p=>!['wire','meter'].includes(p.type));
   const anyPower=parts.some(p=>p.type==='psu'||p.type==='batt'||(['pico','driver'].includes(p.type)&&(sim.parts[p.id]||{}).on));
   const active=real.some(p=>['pico','driver','servo','crservo','motor','ir','reg','led'].includes(p.type));
   if(active&&!anyPower) out.push({lv:'bad',title:'Nothing on the bench has power.',hint:'Select the Pico and tick "USB cable plugged in", or add a power supply or battery pack.'});
   for(const p of parts.filter(p=>p.type==='pico')) if(anyPower&&!(sim.parts[p.id]||{}).on) out.push({lv:'bad',title:'The Pico has no power.',hint:'Select it and tick "USB cable plugged in", or feed 1.8–5.5 V into VSYS.',pids:[p.id]});
+  // Why a battery-fed Pico is dead
+  for(const p of parts.filter(p=>p.type==='pico')) if(packs.length&&!(sim.parts[p.id]||{}).on){ const pc=(sim.picos||[]).find(q=>q.pid===p.id); if(!pc) continue; const vs=WN(pc.pin(39)), minus=new Set(packs.map(q=>WN(nodeOf(q,1))));
+    const fed=parts.some(q=>q!==p&&!['wire','meter'].includes(q.type)&&partAtts(q).some((_,i)=>WN(nodeOf(q,i))===vs)); if(!fed) continue;
+    if(!anySwap&&!PICO_GND.some(n=>minus.has(WN(pc.pin(n))))) out.push({lv:'bad',title:"The Pico's ground isn't connected to the battery's −.",hint:'Run a jumper wire from a Pico GND pin (such as pin 38) to the − rail.',pids:[p.id]});
+    const D=parts.find(q=>q.type==='diode'&&WN(nodeOf(q,0))===vs&&WN(nodeOf(q,1))!==vs); if(D) out.push({lv:'bad',title:`The ${partLabel(D,des)} between the regulator and VSYS is in backwards.`,hint:'Turn it around so the end with the band points to VSYS.',pids:[D.id]}); }
+  for(const p of parts.filter(p=>p.type==='reg')){ const o=sim.v(nodeOf(p,1)), i=sim.v(nodeOf(p,2)); if(!anySwap&&o!=null&&i!=null&&o-i>1) out.push({lv:'bad',title:`The ${partLabel(p,des)} has its input and output swapped.`,hint:'The supply is on the middle leg (VOUT). Move it to leg 3 (VIN), and take 3.3 V from the middle leg.',pids:[p.id]}); }
+  for(const d of parts.filter(p=>p.type==='driver')){ const a=sim.v(`T${d.id}.0`), b=sim.v(`T${d.id}.1`); if(!anySwap&&a!=null&&b!=null&&b-a>1) out.push({lv:'bad',title:"The Kitronik board's + and − power wires are swapped.",hint:'Swap the two wires at its POWER screw terminals.',pids:[d.id]}); }
+  // Where the path stops
+  if(anyPower){ const dead=deadEnds(WN), at=e=>`column ${e.a.c}, ${e.a.r<=7?'upper':'lower'} half`, leg=e=>e.p.type==='led'?(e.i?'short leg':'long leg'):e.p.type==='resistor'?'leg':e.p.type==='diode'?(e.i?'band end':'plain end'):e.p.type==='slide'?'middle leg':e.p.type==='reg'?(e.i?'VIN leg':'GND leg'):`${DEF[e.p.type].pinNames[e.i]} lead`;
+    if(dead.length===2&&dead[0].p!==dead[1].p&&dead.every(e=>['led','resistor','diode','thermistor'].includes(e.p.type))){ const [x,y]=dead, half=(x.a.r<=7)!==(y.a.r<=7);
+      out.push({lv:'warn',title:`The circuit is broken between the ${partLabel(x.p,des)} and the ${partLabel(y.p,des)}.`,hint:`The ${leg(x)} of ${des[x.p.id]} is in ${at(x)}, and the ${leg(y)} of ${des[y.p.id]} is in ${at(y)}. ${half?'The two halves are not joined across the center gap, so add a jumper wire.':'Put both in the same column, or join them with a jumper wire.'}`,pids:[x.p.id,y.p.id]}); }
+    else for(const e of dead) out.push({lv:'warn',title:`The circuit is broken at the ${partLabel(e.p,des)}.`,hint:`Its ${leg(e)} is in ${at(e)}, and nothing else is connected there.`,pids:[e.p.id]}); }
   for(const d of parts.filter(p=>p.type==='driver')){ if(!d.props.on) out.push({lv:'warn',title:'The Kitronik board is switched off.',hint:'Click its ON/OFF switch.',pids:[d.id]});
     else if(!(sim.parts[d.id]||{}).on) out.push({lv:'bad',title:'The Kitronik board has no power.',hint:'Connect a supply or battery pack to its POWER screw terminals (+ and −).',pids:[d.id]}); }
   for(const p of parts){ const d=DEF[p.type]; if(d.kind!=='module'||!p.ends||p.type==='meter') continue;
     p.ends.forEach((a,i)=>{ if(a.k!=='f') return; const optional=p.type==='micro'&&i>0; out.push({lv:optional?'tip':'warn',title:`${cap1(partLabel(p,des))}: the ${d.pinNames[i]} lead isn't plugged in${optional?' (fine if you do not need it)':''}.`,pids:[p.id]}); }); }
   for(const L of parts.filter(p=>p.type==='led'&&!p.props.burnt)){ const a=sim.v(nodeOf(L,0)), k=sim.v(nodeOf(L,1)), S=sim.parts[L.id]||{};
-    if(a!=null&&k!=null&&k-a>0.8) out.push({lv:'bad',title:`The ${partLabel(L,des)} is in backwards.`,hint:'Swap its legs: the long leg (anode, end 1) goes toward the GPIO pin or +, the flat side toward GND.',pids:[L.id]});
+    if(!anySwap&&a!=null&&k!=null&&k-a>0.8) out.push({lv:'bad',title:`The ${partLabel(L,des)} is in backwards.`,hint:'Swap its legs: the long leg (anode, end 1) goes toward the GPIO pin or +, the flat side toward GND.',pids:[L.id]});
     else if((S.b||0)<0.02&&a!=null&&k!=null&&a>1.0&&Math.abs(a-k)<0.3&&nodeOf(L,0)!==nodeOf(L,1)) out.push({lv:'bad',title:`The ${partLabel(L,des)} has no path back to GND.`,hint:"Connect its flat side (cathode) to GND, either straight or through a resistor.",pids:[L.id]}); }
   const railName={0:'top +',1:'top −',16:'bottom +',17:'bottom −'}, other={0:16,16:0,1:17,17:1};
   const fed=r=>{ const n=WN('R'+r); return gnd.has(n)||pwr.has(n); };
   for(const r of [0,1,16,17]){ const key='R'+r; const users=parts.filter(p=>!['meter','wire'].includes(p.type)&&partAtts(p).some((a,i)=>nodeOf(p,i)===key));
     if(!users.length||fed(r)) continue; if(fed(other[r])) out.push({lv:'bad',title:`The ${railName[r]} rail has no power, but parts are plugged into it.`,hint:`Add a jumper wire from the ${railName[other[r]]} rail to the ${railName[r]} rail.`,pids:users.map(p=>p.id)}); }
-  for(const p of parts.filter(p=>p.type==='psu'||p.type==='batt')){ const [a,b]=p.ends; if(a&&a.k==='h'&&(a.r===1||a.r===17)&&b&&b.k==='h'&&(b.r===0||b.r===16)) out.push({lv:'warn',title:`The ${partLabel(p,des)} leads are swapped.`,hint:'Red goes on a + rail (red line), black on a − rail (blue line).',pids:[p.id]}); }
+  for(const p of packs){ if(leadsSwapped(p)) out.push({lv:'warn',title:`The ${partLabel(p,des)} leads are swapped.`,hint:'Red goes on a + rail (red line), black on a − rail (blue line).',pids:[p.id]}); }
   for(const sv of parts.filter(p=>p.type==='servo'||p.type==='crservo')){ const st=(sim.parts[sv.id]||{}).state||''; if(st&&!/^Holding|clockwise|Stopped/i.test(st)) out.push({lv:/PWM/.test(st)?'tip':'warn',title:`${cap1(partLabel(sv,des))}: ${st}.`,pids:[sv.id]}); }
   return out; }
 
@@ -2694,6 +2744,8 @@ $('#bScaffold').onclick=()=>{ const r=scaffoldFromCircuit(); const box=$('#codeC
 
 /* ================= trace, show me, health, why, live status ================= */
 const WHY=[
+  [/circuit is broken/i,'Current needs one unbroken loop from + through every part and back to −. Holes are joined only in groups of 5 in one column, and the center gap separates the two halves.'],
+  [/diode.*in backwards/i,'A diode lets current through one way only, toward the end with the band. Turned around, it blocks the supply.'],
   [/no resistor|LED goes straight|burned out/i,'A resistor limits how much current flows. An LED on its own lets far too much current through, which overheats it and can destroy it or the pin driving it. 220–330 Ω keeps the current around 5–15 mA.'],
   [/12 mA|is carrying|damages the pin/i,'Each Pico pin can safely supply only about 12 mA. More than that strains the chip. A bigger resistor lets less current through.'],
   [/3\.3 V at most|3\.3 V only|Pico pins take/i,'The Pico runs at 3.3 V. Putting 5 V or more on a GPIO pin pushes current into the chip and can permanently damage it.'],
@@ -2723,7 +2775,7 @@ const WHY_PY={NameError:'Python only knows names you have created (with =), impo
   Exception:"The library checks its inputs and stops with a message when a value isn't one it understands.",
   IndexError:'Lists are numbered from 0. Asking for a position past the end means there is nothing there to give back.'};
 const whyFor=t=>{ for(const [re,txt] of WHY) if(re.test(t)) return txt; return ''; };
-const whyLint=t=>/==/.test(t)?'In Python, = stores a value and == compares two values.':WHY_PY.SyntaxError;
+const whyLint=t=>/indented/.test(t)?WHY_PY.IndentationError:/==/.test(t)?'In Python, = stores a value and == compares two values.':WHY_PY.SyntaxError;
 
 /* Turn GP16, D1, R1, SV1 ... into links that trace the connection. */
 function linkRefs(html){ const des=designators(), ids=new Set(Object.values(des));
@@ -2778,20 +2830,20 @@ function circuitHealth(){ const rows=[], des=designators(), cIss=circuitIssues()
   const add=(ok,label,x={})=>rows.push({ok,label,...x});
   const picos=parts.filter(p=>p.type==='pico'||p.type==='driver');
   for(const p of picos){ const on=(sim.parts[p.id]||{}).on; add(on?'ok':'bad',p.type==='pico'?(on?'Pico powered':'Pico has no power'):(on?'Kitronik board and Pico powered':'Kitronik board has no power'),{pids:[p.id]}); }
-  if(parts.some(p=>!['wire','meter'].includes(p.type))){ const g=has(/common ground|path back to GND/i); add(g?'warn':'ok',g?'Ground not connected everywhere':'Ground connected',g||{}); }
+  if(parts.some(p=>!['wire','meter'].includes(p.type))){ const g=has(/common ground|path back to GND|ground isn't connected|circuit is broken/i); add(g?'warn':'ok',g?(/broken/.test(g.title)?'The circuit has a break in it':'Ground not connected everywhere'):'Ground connected',g||{}); }
   const sh=sim.warns.find(w=>/short circuit|shorted|carrying|current limit/i.test(w.msg)); add(sh?'bad':'ok',sh?'Too much current somewhere':'No short circuit or overload',sh?{pids:[sh.pid],title:sh.msg}:{});
   const WN=wireNetFn();
   for(const L of parts.filter(p=>p.type==='led')){ const S=sim.parts[L.id]||{}, nm=partLabel(L,des);
     if(L.props.burnt){ add('bad',`${nm} burned out`,{pids:[L.id]}); continue; }
     const issue=cIss.find(x=>x.pids&&x.pids.includes(L.id)&&x.lv!=='tip');
     add(issue?'warn':(S.b||0)>0.05?'ok':'off',issue?`${nm}: ${issue.title.replace(/^The /,'')}`:(S.b||0)>0.05?`${nm} is lit`:`${nm} is off right now`,{pids:[L.id],title:issue?issue.title:''});
-    const nets=[WN(nodeOf(L,0)),WN(nodeOf(L,1))]; const r=parts.find(q=>q.type==='resistor'&&[0,1].some(i=>nets.includes(WN(nodeOf(q,i)))));
-    add(r?'ok':'warn',r?`${partLabel(r,des)} limits ${des[L.id]}'s current`:`${des[L.id]} has no current-limiting resistor`,{pids:r?[r.id,L.id]:[L.id],title:r?'':'no resistor'}); }
+    const r=seriesResistor(L,WN);
+    if(r||!cIss.some(x=>/circuit is broken/.test(x.title))) add(r?'ok':'warn',r?`${partLabel(r,des)} limits ${des[L.id]}'s current`:`${des[L.id]} has no current-limiting resistor`,{pids:r?[r.id,L.id]:[L.id],title:r?'':'no resistor'}); }
   const t=tracePico();
   if(t&&t.pc){ const S=sim.parts[t.p.id]||{}, g=gpioOf(t.p).gpio||{};
     const loads=loadsOf(t.pc);
-    for(const name of GPIO_LIST){ const rd=(S.gpio||{})[name]||''; if(/^floating/.test(rd)&&(g[name]||codePins(code.files['main.py']||'').some(u=>'GP'+u.gp===name))&&loads[name]) add('warn',`${name} is floating`,{gp:[name],title:'floating'}); } }
-  for(const s of parts.filter(p=>p.type==='servo'||p.type==='crservo')){ const st=(sim.parts[s.id]||{}).state||''; const ok=/^Holding|clockwise|Stopped/i.test(st); add(ok?'ok':'warn',ok?`${partLabel(s,des)} has power and a signal`:`${partLabel(s,des)}: ${st}`,{pids:[s.id],title:st}); }
+    for(const name of GPIO_LIST){ const rd=(S.gpio||{})[name]||''; if(/^floating/.test(rd)&&(g[name]||codePins(code.files['main.py']||'').some(u=>'GP'+u.gp===name))&&loads[name]) add(mpRun?'warn':'off',mpRun?`${name} is floating`:`${name} is not set up until the program runs`,{gp:[name],title:mpRun?'floating':''}); } }
+  for(const s of parts.filter(p=>p.type==='servo'||p.type==='crservo')){ const st=(sim.parts[s.id]||{}).state||''; const ok=/^Holding|clockwise|Stopped/i.test(st), idle=!mpRun&&/not set to PWM/.test(st)&&/\b(Servo|PWM)\(/.test(code.files['main.py']||''); add(ok?'ok':idle?'off':'warn',ok?`${partLabel(s,des)} has power and a signal`:idle?`${partLabel(s,des)} has power and waits for the program`:`${partLabel(s,des)}: ${st}`,{pids:[s.id],title:idle?'':st}); }
   if(codePins(code.files['main.py']||'').length){ const bad=codeCircuitIssues().find(x=>x.lv==='bad'); add(bad?'bad':'ok',bad?'Code pins don\'t match the wiring':'Code pins match the wiring',bad||{}); }
   return rows; }
 
